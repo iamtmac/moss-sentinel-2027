@@ -1,0 +1,5 @@
+node_modules
+screenshots
+tests
+*.md
+.DS_Store

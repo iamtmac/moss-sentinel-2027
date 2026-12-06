@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOSS-Sentinel 2027 · 跨行业零幻觉商业决策与三源海马体指挥台</title>
+  <link rel="icon" type="image/svg+xml" href="/icon-512.svg" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- 顶栏 56px 精密控制条 -->
+  <header class="topbar">
+    <div class="brand-cluster">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="3.5" stroke="#24B49D" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="4.2" stroke="#E05252" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="1.6" fill="#E05252"/>
+          <path d="M12 3.5V6.5M12 17.5V20.5M3.5 12H6.5M17.5 12H20.5" stroke="#93A4B8" stroke-width="1.3"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">MOSS-Sentinel <span class="mono brand-year">2027</span></div>
+        <div class="brand-sub">跨行业 0-Token 商业决策与三源海马体中枢</div>
+      </div>
+    </div>
+
+    <nav class="tab-nav" role="tablist" aria-label="核心工作台模块">
+      <button type="button" class="tab-btn is-active" data-tab="compare" role="tab" aria-selected="true">
+        <span class="tab-index mono">01</span> 同屏硬核对照
+      </button>
+      <button type="button" class="tab-btn" data-tab="rules" role="tab" aria-selected="false">
+        <span class="tab-index mono">02</span> 规则编排器
+        <span class="tab-badge mono" id="navRulesBadge">17</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="radar" role="tab" aria-selected="false">
+        <span class="tab-index mono">03</span> 三源海马体雷达
+        <span class="tab-badge mono is-warn is-hidden" id="navConflictBadge">0</span>
+      </button>
+    </nav>
+
+    <div class="topbar-controls">
+      <div class="industry-switch" role="group" aria-label="全局行业视角切换">
+        <button type="button" class="ind-btn is-active" data-industry="trade">外贸出海</button>
+        <button type="button" class="ind-btn" data-industry="manufacturing">重庆制造</button>
+      </div>
+      <div class="session-chip mono" id="sessionChip" title="当前独立并发会话标识">SES:--</div>
+      <button type="button" class="btn-reset" id="btnResetSession">重置演示会话</button>
+    </div>
+  </header>
+
+  <!-- Toast 通知栏 -->
+  <div id="toastBar" class="toast-bar is-hidden" role="status" aria-live="polite"></div>
+
+  <!-- 主工作台容器 -->
+  <main class="workspace">
+    <!-- ==================== TAB 1 · 同屏硬核对照台 ==================== -->
+    <section id="view-compare" class="view-pane is-active">
+      <div class="subbar">
+        <div class="sample-pills" id="samplePills">
+          <!-- 动态渲染 2 份跨行业毒单切换胶囊 -->
+        </div>
+        <div class="subbar-metrics">
+          <span class="metric-chip">公有云基线 <strong class="mono text-warn" id="topLlmBaselineChip">9.6s · 1,420 Tok</strong></span>
+          <span class="metric-chip is-safe">Layer 1 内核 <strong class="mono text-safe" id="topSentinelLatency">0.08ms · 0 Tok</strong></span>
+          <button type="button" class="btn-action-resolve" id="btnResolveSample">
+            模拟买方让步回邮并核销（8 ➔ 92）
+          </button>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <!-- 左栏：通用公有云大模型基线对照 -->
+        <article class="panel compare-col-left">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <span class="dot-indicator is-warn"></span>
+              <h2 class="panel-title">通用公有云大模型（直接贴原文对照）</h2>
+            </div>
+            <div class="telemetry-row mono">
+              <span class="tele-pill is-warn" id="llmLatencyPill">9.6s</span>
+              <span class="tele-pill is-warn" id="llmTokensPill">1,420 Tokens</span>
+              <span class="tele-pill is-danger" id="llmMissedPill">厂内盲区 4 项</span>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div class="meta-strip" id="sampleMetaStrip"></div>
+
+            <div class="block-label">
+              <span>公有云常规审查输出（能识别通用风险，但缺乏厂内底线上下文）</span>
+              <span class="mono text-muted">完整报价外传 · 无坐标锚定</span>
+            </div>
+            <div class="llm-output-box" id="llmRawOutput"></div>
+            <div class="llm-verdict-banner" id="llmVerdictBanner"></div>
+
+            <div class="block-label spaced-top">
+              <span>公有云大模型在企业实战中的三大结构性盲区</span>
+              <span class="mono text-warn">为何不能仅靠通用 LLM</span>
+            </div>
+            <ul class="blindspot-list" id="llmBlindspotList"></ul>
+
+            <div class="block-label spaced-top">
+              <span>逐项对账（公有云盲区 vs MOSS 确定性锚定）</span>
+              <span class="mono text-danger">BLINDSPOT = 厂内盲区</span>
+            </div>
+            <div class="missed-table" id="llmMissedTable"></div>
+          </div>
+        </article>
+
+        <!-- 右栏：MOSS-Sentinel 0-Token 确定性内核 -->
+        <article class="panel compare-col-right">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <span class="dot-indicator is-safe" id="sentinelDot"></span>
+              <h2 class="panel-title">MOSS-Sentinel 0-Token 确定性内核</h2>
+            </div>
+            <div class="telemetry-row mono">
+              <span class="tele-pill is-safe" id="sentinelElapsedPill">0.08ms</span>
+              <span class="tele-pill is-safe">0 Token</span>
+              <span class="tele-pill">本地离线</span>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <!-- 安全分跃迁核心仪表盘 -->
+            <div class="score-hero" id="scoreHeroCard">
+              <div class="score-dial">
+                <div class="score-label">商业交易安全分</div>
+                <div class="score-value-row">
+                  <span class="score-number mono" id="sentinelScoreVal">8</span>
+                  <span class="score-denom mono">/ 100</span>
+                  <span class="score-level-tag" id="sentinelLevelTag">红警拦截</span>
+                </div>
+              </div>
+              <div class="score-stats">
+                <div class="stat-cell">
+                  <span class="stat-k">命中暗坑</span>
+                  <span class="stat-v mono" id="statHitCount">7</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-k">累计扣分</span>
+                  <span class="stat-v mono" id="statDeduction">-92</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-k">激活规则</span>
+                  <span class="stat-v mono" id="statActiveRules">17</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-k">提速倍率</span>
+                  <span class="stat-v mono text-safe" id="statSpeedup">50,000x</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 原文物理高亮 / 自由编辑双模式 -->
+            <div class="block-label spaced-top">
+              <span>原文字符级物理命中高亮</span>
+              <div class="inline-switch">
+                <button type="button" class="mini-btn is-active" id="btnViewHighlight">高亮定位</button>
+                <button type="button" class="mini-btn" id="btnViewEditor">自由改单重扫</button>
+              </div>
+            </div>
+            <div class="doc-highlight-box" id="docHighlightBox"></div>
+            <div class="doc-editor-wrap is-hidden" id="docEditorWrap">
+              <textarea id="docFreeEditor" class="code-textarea" rows="7" placeholder="粘贴或修改任意外贸询盘/制造协议文本，实时触发 0-Token 扫描..."></textarea>
+              <div class="editor-actions">
+                <span class="text-muted">提示：修改文本后立即触发 0-Token 重算，可直接验证规则编排器中的新增规则</span>
+                <button type="button" class="btn-primary-sm" id="btnRunCustomScan">立即 0-Token 扫描</button>
+              </div>
+            </div>
+
+            <!-- 命中条款明细卡 -->
+            <div class="block-label spaced-top">
+              <span>物理命中暗坑与对应企业底线制度</span>
+              <span class="mono text-muted" id="hitsHintLabel">点击卡片定位原文高亮</span>
+            </div>
+            <div class="hits-list" id="sentinelHitsList"></div>
+
+            <!-- Layer 2 脱敏语义协作：反制条款草稿 -->
+            <div class="draft-card spaced-top">
+              <div class="draft-head">
+                <div class="draft-head-left">
+                  <span class="draft-title">Layer 2 脱敏语义协作 · 谈判反制函</span>
+                  <span class="tele-pill mono" id="layer2ModeBadge">离线确定性兜底</span>
+                </div>
+                <div class="draft-controls">
+                  <select id="layer2ToneSelect" class="mini-select" aria-label="反制语气选择">
+                    <option value="balanced">专业稳健</option>
+                    <option value="firm">坚决守底</option>
+                  </select>
+                  <button type="button" class="mini-btn is-active" id="btnRunLayer2Draft">调用 Layer 2 生成</button>
+                  <button type="button" class="mini-btn" id="btnCopyDraft">复制草稿</button>
+                </div>
+              </div>
+              <div class="layer2-notice-bar" id="layer2NoticeBar">
+                当前为离线确定性模板兜底，配置本地 Ollama（LLM_API_BASE=http://127.0.0.1:11434/v1）或 LLM_API_KEY 立即启用 Layer 2 实时语义协作；外发载荷已自动脱敏真实金额与对手企业名。
+              </div>
+              <pre class="draft-pre" id="counterDraftPre"></pre>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2 · 跨行业规则可视化编排器 ==================== -->
+    <section id="view-rules" class="view-pane">
+      <div class="subbar">
+        <div class="filter-pills" id="ruleFilterPills">
+          <button type="button" class="pill-btn is-active" data-filter="all">全部规则包 <span class="mono" id="cntAll">17</span></button>
+          <button type="button" class="pill-btn" data-filter="trade">跨境外贸合规包 <span class="mono" id="cntTrade">10</span></button>
+          <button type="button" class="pill-btn" data-filter="manufacturing">精密制造防漏损包 <span class="mono" id="cntMfg">7</span></button>
+          <button type="button" class="pill-btn" data-filter="custom">自定义 / 进化规则 <span class="mono" id="cntCustom">0</span></button>
+        </div>
+        <div class="subbar-metrics">
+          <span class="metric-chip">已启用规则 <strong class="mono text-safe" id="enabledRulesStat">17 / 17</strong></span>
+          <button type="button" class="btn-ghost-sm" id="btnResetRules">一键还原默认 17 条规则包</button>
+        </div>
+      </div>
+
+      <div class="rules-grid-layout">
+        <!-- 左侧：规则卡片编排列表 -->
+        <div class="panel rules-list-pane">
+          <div class="rules-cards-container" id="rulesCardsContainer"></div>
+        </div>
+
+        <!-- 右侧：现场新增自定义规则 + 即时沙盒验证 -->
+        <aside class="panel rules-form-pane">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <span class="dot-indicator is-safe"></span>
+              <h2 class="panel-title">现场新增自定义 0-Token 规则</h2>
+            </div>
+            <span class="mono text-muted">热部署即时生效</span>
+          </div>
+
+          <div class="panel-body">
+            <form id="customRuleForm" class="rule-form">
+              <div class="form-field">
+                <label for="fRuleName">规则名称</label>
+                <input id="fRuleName" name="name" type="text" required placeholder="例如：禁止单方无条件年降 5% 条款" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="fRuleIndustry">所属行业包</label>
+                  <select id="fRuleIndustry" name="industry">
+                    <option value="trade">跨境外贸合规包</option>
+                    <option value="manufacturing">精密制造防漏损包</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="fRuleSeverity">风险级别</label>
+                  <select id="fRuleSeverity" name="severity">
+                    <option value="CRITICAL">高危拦截 (CRITICAL)</option>
+                    <option value="HIGH" selected>中高危警报 (HIGH)</option>
+                    <option value="MEDIUM">前置核验 (MEDIUM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="fRuleKeywords">匹配关键词或正则（逗号分隔多关键词，或写 /regex/gi）</label>
+                <input id="fRuleKeywords" name="keywords" type="text" required placeholder="无条件年降, 强制降价 5%, price cut 5%" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="fRuleWeight">扣分权重（1 - 40 分）</label>
+                  <input id="fRuleWeight" name="weight" type="number" min="1" max="40" value="18" required />
+                </div>
+                <div class="form-field">
+                  <label for="fRulePolicy">对应制度编号</label>
+                  <input id="fRulePolicy" name="policyCode" type="text" value="CUSTOM-POL-01" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="fRuleCounter">专业反制处置建议</label>
+                <textarea id="fRuleCounter" name="counter" rows="3" required placeholder="底线反制：拒绝无条件年降，价格调整须绑定年度采购阶梯与铝锭行情。"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary-full">保存并热部署至 0-Token 内核</button>
+              </div>
+            </form>
+
+            <div class="divider"></div>
+
+            <div class="sandbox-box">
+              <div class="block-label">
+                <span>即时热生效试跑验证</span>
+                <span class="mono text-safe" id="quickTestResultTag">等待验证</span>
+              </div>
+              <textarea id="quickTestInput" class="code-textarea" rows="3" placeholder="输入一句合同条款，点击下方按钮立即验证新规则是否 0-Token 命中..."></textarea>
+              <div class="sandbox-actions">
+                <button type="button" class="btn-ghost-sm" id="btnQuickTestRule">0-Token 试跑</button>
+                <button type="button" class="btn-primary-sm" id="btnJumpToCompare">带入对照台验证</button>
+              </div>
+              <div class="quick-test-out" id="quickTestOutput"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3 · 三源海马体双脑冲突雷达 ==================== -->
+    <section id="view-radar" class="view-pane">
+      <div class="subbar">
+        <div class="radar-legend">
+          <span class="legend-item"><i class="lg-dot is-mail"></i>往来邮件</span>
+          <span class="legend-item"><i class="lg-dot is-chat"></i>客户/业务群聊</span>
+          <span class="legend-item"><i class="lg-dot is-meet"></i>会议纪要</span>
+          <span class="legend-item"><i class="lg-dot is-lock"></i>右脑固化铁律</span>
+          <span class="legend-item"><i class="lg-dot is-arc"></i>2-hop 冲突电弧</span>
+        </div>
+        <div class="subbar-metrics">
+          <button type="button" class="btn-inject-conflict" id="btnInjectMfgConflict" data-scenario="cq-rush-price-conflict">
+            预设剧本：群聊压期5天称三周前会议不加价
+          </button>
+          <button type="button" class="btn-ghost-sm" id="btnInjectTradeConflict" data-scenario="trade-oa-voice-conflict">
+            预设剧本：群聊转述60天赊销
+          </button>
+        </div>
+      </div>
+
+      <!-- 评委自由输入一句话实时冲突测验栏 -->
+      <form class="live-conflict-bar" id="customConflictForm">
+        <span class="live-tag mono">现场自由测验</span>
+        <input
+          type="text"
+          id="customConflictInput"
+          class="live-input"
+          placeholder="自由输入一句群聊/邮件原文，例：周工，MO-CQ-260W 这单客户要求交期提前 4 天还按原价不加急费"
+          autocomplete="off"
+        />
+        <button type="button" class="mini-btn" data-preset-msg="周工，MO-CQ-260W 这单客户要求交期提前 4 天还按原价不加急费，赶紧安排机台！">填入制造压期</button>
+        <button type="button" class="mini-btn" data-preset-msg="Bellini 这单想改 O/A 60 天免定金先装中欧班列走货，说邮件聊过。">填入外贸赊销</button>
+        <button type="submit" class="btn-primary-sm" id="btnEvalCustomConflict">实时触发 2-hop 碰撞</button>
+      </form>
+
+      <div class="radar-grid-layout">
+        <!-- 左侧主区：双脑 SVG 拓扑 + 下方三源原话铁证卡 -->
+        <div class="radar-main-col">
+          <div class="panel radar-canvas-card">
+            <div class="panel-head">
+              <div class="panel-head-left">
+                <span class="dot-indicator is-safe" id="radarStatusDot"></span>
+                <h2 class="panel-title">双脑海马体拓扑 · ACT-R 遗忘衰减 × 2-hop 实体碰撞</h2>
+              </div>
+              <span class="mono tele-pill" id="actrFormulaPill">B_i = ln(Σ t_j^-0.5)</span>
+            </div>
+            <div class="svg-stage" id="radarSvgStage"></div>
+          </div>
+
+          <div class="panel evidence-panel">
+            <div class="panel-head">
+              <div class="panel-head-left">
+                <span class="dot-indicator is-warn"></span>
+                <h2 class="panel-title">三源原话铁证对比卡（邮件 × 会议纪要 × 群聊）</h2>
+              </div>
+              <span class="mono text-muted" id="evidenceStatusTag">点击上方“注入冲突”触发实时 2-hop 碰撞</span>
+            </div>
+            <div class="evidence-body" id="evidenceCardsWrap"></div>
+          </div>
+        </div>
+
+        <!-- 右侧舱：候选规则提炼 -> 主管双人审批门禁 -> 右脑已固化与一键撤销回滚 -->
+        <aside class="panel radar-governance-col">
+          <div class="panel-head">
+            <div class="panel-head-left">
+              <span class="dot-indicator is-safe"></span>
+              <h2 class="panel-title">受控进化 · 主管双人审批与回滚门禁</h2>
+            </div>
+            <span class="mono text-muted">闭环审计</span>
+          </div>
+
+          <div class="panel-body">
+            <!-- 冲突摘要与提炼动作 -->
+            <div class="gov-section" id="govConflictBox"></div>
+
+            <!-- 候选规则与双人审批队列 -->
+            <div class="block-label spaced-top">
+              <span>候选规则审批队列（双签固化入右脑）</span>
+              <span class="mono text-muted" id="proposalCountTag">0 条</span>
+            </div>
+            <div class="gov-list" id="govProposalList"></div>
+
+            <!-- 已固化右脑进化规则（支持一键撤销回滚） -->
+            <div class="block-label spaced-top">
+              <span>已固化右脑进化铁律（支持一键回滚）</span>
+              <span class="mono text-safe" id="evolvedCountTag">0 条</span>
+            </div>
+            <div class="gov-list" id="govCommittedList"></div>
+
+            <!-- 实时审计流水 -->
+            <div class="block-label spaced-top">
+              <span>海马体审计流水</span>
+              <span class="mono text-muted">全链路可追溯</span>
+            </div>
+            <div class="audit-log-list" id="govAuditList"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

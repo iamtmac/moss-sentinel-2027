@@ -1,0 +1,14 @@
+{
+  "name": "moss-sentinel-wakeathon-2027",
+  "version": "2.0.0",
+  "description": "MOSS-Sentinel 2027: Cross-industry 0-Token commercial risk engine and tri-source hippocampus conflict radar",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
